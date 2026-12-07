@@ -7,7 +7,6 @@ prediction and discharge forecasting.
 
 import numpy as np
 import pandas as pd
-from typing import Optional
 
 
 class HospitalFeatureEngineer:
@@ -25,7 +24,7 @@ class HospitalFeatureEngineer:
     # Ordered complexity levels for ordinal encoding
     COMPLEXITY_SCORES = {"low": 1, "medium": 2, "high": 3, "critical": 4}
 
-    def build_surgery_features(self, df: pd.DataFrame) -> pd.DataFrame:
+    def build_surgery_features(self, df: pd.DataFrame):
         """
         Build feature set for surgery duration / overrun prediction.
 
@@ -141,7 +140,7 @@ class HospitalFeatureEngineer:
 
         return df
 
-    def build_discharge_features(self, df: pd.DataFrame) -> pd.DataFrame:
+    def build_discharge_features(self, df: pd.DataFrame):
         """
         Build feature set for daily discharge / patient flow prediction.
 
@@ -211,7 +210,7 @@ class HospitalFeatureEngineer:
 
         return df
 
-    def get_feature_names_surgery(self) -> list:
+    def get_feature_names_surgery(self):
         """Return the ML feature columns for surgery duration prediction."""
         return [
             "scheduled_duration_min",
@@ -233,7 +232,7 @@ class HospitalFeatureEngineer:
             "rolling_14d_avg_dur_specialty",
         ]
 
-    def get_feature_names_discharge(self) -> list:
+    def get_feature_names_discharge(self):
         """Return the ML feature columns for discharge prediction."""
         return [
             "bed_pressure",

@@ -6,7 +6,6 @@ visualization helpers for comparing models and diagnosing residuals.
 """
 
 import warnings
-from typing import Dict, Optional
 
 import matplotlib
 matplotlib.use("Agg")
@@ -36,17 +35,17 @@ class ForecastEvaluator:
 
     # ── Scalar metrics ───────────────────────────────────────────────────────
 
-    def mae(self, actual: np.ndarray, predicted: np.ndarray) -> float:
+    def mae(self, actual: np.ndarray, predicted: np.ndarray):
         """Mean Absolute Error."""
         actual, predicted = np.array(actual), np.array(predicted)
         return float(np.mean(np.abs(actual - predicted)))
 
-    def rmse(self, actual: np.ndarray, predicted: np.ndarray) -> float:
+    def rmse(self, actual: np.ndarray, predicted: np.ndarray):
         """Root Mean Squared Error."""
         actual, predicted = np.array(actual), np.array(predicted)
         return float(np.sqrt(np.mean((actual - predicted) ** 2)))
 
-    def mape(self, actual: np.ndarray, predicted: np.ndarray) -> float:
+    def mape(self, actual: np.ndarray, predicted: np.ndarray):
         """
         Mean Absolute Percentage Error.
         Zeros in `actual` are excluded to avoid division-by-zero.
@@ -60,7 +59,7 @@ class ForecastEvaluator:
         actual: np.ndarray,
         lower: np.ndarray,
         upper: np.ndarray,
-    ) -> float:
+    ):
         """
         Empirical coverage: fraction of actuals within [lower, upper].
         For a 95% interval, well-calibrated coverage should be ~0.95.
@@ -72,7 +71,7 @@ class ForecastEvaluator:
 
     # ── Comparison table ────────────────────────────────────────────────────
 
-    def compare_models(self, results: Dict[str, dict]) -> pd.DataFrame:
+    def compare_models(self, results: dict):
         """
         Build a formatted comparison table.
 
@@ -117,7 +116,7 @@ class ForecastEvaluator:
         actual: pd.Series,
         forecast_df: pd.DataFrame,
         title: str = "Forecast vs Actual",
-    ) -> plt.Figure:
+    ):
         """
         Time series plot with actual values and one or more model forecasts.
 
@@ -176,7 +175,7 @@ class ForecastEvaluator:
         actual: np.ndarray,
         predicted: np.ndarray,
         model_name: str = "Model",
-    ) -> plt.Figure:
+    ):
         """
         Residual diagnostics: distribution histogram + ACF plot.
 
@@ -222,7 +221,7 @@ class ForecastEvaluator:
 
     def plot_model_comparison_bar(
         self, comparison_df: pd.DataFrame, metric: str = "MAE"
-    ) -> plt.Figure:
+    ):
         """Bar chart comparing models on a single metric."""
         fig, ax = plt.subplots(figsize=(8, 4))
         colours = [PALETTE["sarima"], PALETTE["prophet"], PALETTE["xgboost"],

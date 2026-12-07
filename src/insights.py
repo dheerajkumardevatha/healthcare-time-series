@@ -4,7 +4,6 @@ Operational insights for hospital management.
 Translates model outputs into actionable scheduling and capacity recommendations.
 """
 
-from typing import Optional
 
 import matplotlib
 matplotlib.use("Agg")
@@ -25,7 +24,7 @@ class OperationalInsights:
 
     # ── Overrun risk factor analysis ─────────────────────────────────────────
 
-    def overrun_risk_factors(self, df: pd.DataFrame) -> pd.DataFrame:
+    def overrun_risk_factors(self, df: pd.DataFrame):
         """
         Identify which combinations of specialty + complexity + time_of_day
         drive surgical overruns.
@@ -74,7 +73,7 @@ class OperationalInsights:
         agg["risk_level"] = agg["overrun_rate"].apply(risk_label)
         return agg.reset_index(drop=True)
 
-    def plot_overrun_heatmap(self, df: pd.DataFrame) -> plt.Figure:
+    def plot_overrun_heatmap(self, df: pd.DataFrame):
         """
         Heatmap of overrun rate by specialty × complexity.
         """
@@ -105,7 +104,7 @@ class OperationalInsights:
 
     # ── Capacity forecast summary ────────────────────────────────────────────
 
-    def capacity_forecast_summary(self, forecast_df: pd.DataFrame) -> str:
+    def capacity_forecast_summary(self, forecast_df: pd.DataFrame):
         """
         Generate a plain-language capacity summary for the next 7 days.
 
@@ -157,7 +156,7 @@ class OperationalInsights:
 
     # ── Discharge bottleneck analysis ────────────────────────────────────────
 
-    def discharge_bottleneck_analysis(self, flow_df: pd.DataFrame) -> dict:
+    def discharge_bottleneck_analysis(self, flow_df: pd.DataFrame):
         """
         Identify peak discharge hours, bed pressure risk days, and
         generate scheduling recommendations.
@@ -229,7 +228,7 @@ class OperationalInsights:
             "summary_df": summary_df,
         }
 
-    def plot_patient_flow_heatmap(self, flow_df: pd.DataFrame) -> plt.Figure:
+    def plot_patient_flow_heatmap(self, flow_df: pd.DataFrame):
         """
         Heatmap of average hourly census by day-of-week × hour.
         """

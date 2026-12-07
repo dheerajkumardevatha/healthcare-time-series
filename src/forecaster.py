@@ -9,7 +9,6 @@ Three complementary approaches:
 
 import time
 import warnings
-from typing import Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -38,9 +37,9 @@ class SARIMAForecaster:
     def fit(
         self,
         series: pd.Series,
-        order: Tuple[int, int, int] = (1, 1, 1),
-        seasonal_order: Tuple[int, int, int, int] = (1, 1, 1, 7),
-    ) -> "SARIMAForecaster":
+        order: (int, int, int) = (1, 1, 1),
+        seasonal_order: (int, int, int, int) = (1, 1, 1, 7),
+    ):
         """
         Fit SARIMA model to a univariate time series.
 
@@ -66,7 +65,7 @@ class SARIMAForecaster:
         self.fitted_values = self.result.fittedvalues
         return self
 
-    def predict(self, steps: int = 30) -> pd.DataFrame:
+    def predict(self, steps: int = 30):
         """
         Forecast `steps` periods ahead with 95% prediction intervals.
 
@@ -86,7 +85,7 @@ class SARIMAForecaster:
             "upper_95": summary["mean_ci_upper"].values,
         })
 
-    def get_diagnostics(self) -> dict:
+    def get_diagnostics(self):
         """
         Return model quality diagnostics.
 
@@ -129,8 +128,8 @@ class ProphetForecaster:
     def fit(
         self,
         df: pd.DataFrame,
-        regressors: Optional[list] = None,
-    ) -> "ProphetForecaster":
+        regressors: list = None,
+    ):
         """
         Fit Prophet model.
 
@@ -165,7 +164,7 @@ class ProphetForecaster:
         self.model.fit(df)
         return self
 
-    def predict(self, periods: int = 30, future_df: Optional[pd.DataFrame] = None) -> pd.DataFrame:
+    def predict(self, periods: int = 30, future_df: pd.DataFrame = None):
         """
         Forecast `periods` days ahead.
 
@@ -194,7 +193,7 @@ class ProphetForecaster:
         self.forecast = self.model.predict(future_df)
         return self.forecast
 
-    def plot_components(self) -> plt.Figure:
+    def plot_components(self):
         """Plot trend + seasonality components."""
         if self.forecast is None:
             raise RuntimeError("Call predict() before plot_components().")
@@ -220,7 +219,7 @@ class SurgeryDurationPredictor:
         self._X_train = None
         self._y_train = None
 
-    def fit(self, X_train: pd.DataFrame, y_train: pd.Series) -> "SurgeryDurationPredictor":
+    def fit(self, X_train: pd.DataFrame, y_train: pd.Series):
         """
         Fit GradientBoosting regressor.
 
@@ -249,7 +248,7 @@ class SurgeryDurationPredictor:
         self._residuals = y_train.values - preds
         return self
 
-    def predict(self, X: pd.DataFrame) -> np.ndarray:
+    def predict(self, X: pd.DataFrame):
         """Return point predictions."""
         if self.model is None:
             raise RuntimeError("Call fit() before predict().")
@@ -257,7 +256,7 @@ class SurgeryDurationPredictor:
 
     def get_prediction_interval(
         self, X: pd.DataFrame, confidence: float = 0.95
-    ) -> pd.DataFrame:
+    ):
         """
         Bootstrap-based prediction intervals.
 
@@ -290,7 +289,7 @@ class SurgeryDurationPredictor:
             "upper_bound": upper_bounds,
         })
 
-    def get_feature_importance(self, feature_names: list) -> pd.DataFrame:
+    def get_feature_importance(self, feature_names: list):
         """Return feature importance sorted by gain."""
         if self.model is None:
             raise RuntimeError("Call fit() before get_feature_importance().")
